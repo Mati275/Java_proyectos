@@ -20,4 +20,24 @@ public class Match {
         this.user_id = user_id;
     }
 
+    public int getMatch_id() {
+        return match_id;
+    }
+
+    public int getUser_id() {
+        return user_id;
+    }
+
+    public int getRounds() {
+        return rounds;
+    }
+
+    public OffsetDateTime getPlayed_date() {
+        return played_date;
+    }
+
+    public boolean getPlayer_won(){
+        return player_won;
+    }
+
 }

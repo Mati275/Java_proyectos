@@ -26,8 +26,21 @@ public class PlayerUser {
         return user_id;
     }
 
+    public String getUsername(){
+        return username;
+    }
+
+    public String getPassword(){
+        return password;
+    }
+
     public String getNickname() {
         return nickname;
     }
+
+    public OffsetDateTime getRegister_date(){
+        return register_date;
+    }
+
 }
 

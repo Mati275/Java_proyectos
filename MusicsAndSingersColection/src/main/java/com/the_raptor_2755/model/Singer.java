@@ -1,0 +1,98 @@
+package com.the_raptor_2755.model;
+
+import com.the_raptor_2755.structures.LinkedListNoHeader;
+
+import java.time.LocalDate;
+
+public class Singer implements Identifiable<Singer>{
+
+    // ATTRIBUTTES
+    private String name;
+    private String description;
+    private LocalDate birthDate;
+
+    private LinkedListNoHeader songs;
+
+    private int id;
+    private static int nextId = 0;
+
+
+    // CONSTRUCTORS
+    public Singer(String name, String description, LocalDate birthDate, LinkedListNoHeader songs){
+
+        this.name = name;
+        this.description = description;
+        this.birthDate = birthDate;
+
+        this.songs = songs;
+
+        this.id = nextId;
+        nextId++;
+
+    }
+
+    public Singer(String name, String description, LocalDate birthDate){
+        this(name, description, birthDate, null);
+    }
+
+
+    // ***************
+    // OTHER METHODS
+    // ***************
+
+    // GETTERS - SETTERS
+    @Override
+    public int getId(){
+        return id;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    @Override
+    public boolean equals(Object o){
+        Singer singer;
+
+        if( o instanceof Singer ){
+
+            singer = (Singer) o;
+            return this.compareTo(singer) == 0;
+
+        }
+
+        return false;
+    }
+
+
+
+    @Override
+    public int compareTo(Singer o) {
+        return this.id - o.id;
+    }
+
+    @Override
+    public String toString(){
+        return "";
+    }
+
+
+
+
+
+
+
+
+
+
+}
+
+// ATTRIBUTTES
+
+// CONSTRUCTORS
+
+// GETTERS - SETTERS
+
+// ***************
+// OTHER METHODS
+// ***************
