@@ -16,11 +16,11 @@ import com.the_raptor_2755.structures.BinaryTreeComp;
 public class SongCollecter {
 
     // ATTRIBUTES
-    private final BinaryTreeComp<Singer> songCollector;
+    private final BinaryTreeComp<Song> songCollector;
 
     // CONSTRUCTORS
-    public SongCollecter( Singer singer){
-        songCollector = new BinaryTreeComp<>(singer);
+    public SongCollecter( Song song){
+        songCollector = new BinaryTreeComp<>(song);
     }
 
     public SongCollecter(){
@@ -31,15 +31,15 @@ public class SongCollecter {
     // OTHER METHODS
     // **************
 
-    public void add( Singer singer){
-        songCollector.add(singer);
+    public void add( Song song){
+        songCollector.add(song);
     }
 
-    public void delete( Singer singer){
-        songCollector.delete(singer);
+    public void delete( Song song){
+        songCollector.delete(song);
     }
 
-    public Singer getByPos(int pos){
+    public Song getByPos(int pos){
         return songCollector.getByPos(pos);
     }
 
@@ -60,9 +60,5 @@ public class SongCollecter {
         return songCollector.getSize();
     }
 
-
-//    public Song[] songs{
-//
-//    }
 
 }

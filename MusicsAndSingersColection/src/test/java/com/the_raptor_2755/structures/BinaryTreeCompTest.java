@@ -61,6 +61,17 @@ public class BinaryTreeCompTest {
 
     }
 
+    @Test
+    public void toStringTest(){
+        treeComp.add(singers[0]);
+        treeComp.add(singers[1]);
+        treeComp.add(singers[2]);
+        treeComp.add(singers[3]);
+        treeComp.add(singers[4]);
+
+        System.out.println(treeComp.toString());
+    }
+
 
 
 

@@ -78,6 +78,17 @@ public class LinkedListNoHeaderTest {
 
     }
 
+    @Test
+    public void toStringTest(){
+        list.add(singers[0]);
+        list.add(singers[1]);
+        list.add(singers[2]);
+        list.add(singers[3]);
+        list.add(singers[4]);
+
+        System.out.println(list.toString());
+    }
+
 
 
 }

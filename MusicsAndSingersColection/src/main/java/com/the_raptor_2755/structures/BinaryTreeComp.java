@@ -2,8 +2,6 @@ package com.the_raptor_2755.structures;
 
 import com.the_raptor_2755.model.Identifiable;
 
-
-
 /**
  * Class that defines a sequence of objects ordered in tree
  * <p>
@@ -61,12 +59,20 @@ public class BinaryTreeComp <T extends Identifiable<T>> implements ITreeOrdered<
     @Override
     public void add(T element) {
 
+        if( element == null ){
+            throw new RuntimeException("You are trying to add a null element into the tree");
+        }
+
         root = addRecursive(root, element);
 
     }
 
     @Override
     public void delete(T element) {
+
+        if( element == null ){
+            throw new RuntimeException("You are trying to delete a null element from the tree");
+        }
 
         root = deleteRecursive( root, element );
 
@@ -147,6 +153,13 @@ public class BinaryTreeComp <T extends Identifiable<T>> implements ITreeOrdered<
     }
 
 
+    @Override
+    public String toString(){
+
+        return toStringRec(root, new int[]{0});
+
+    }
+
     /**
      * Only use this method to count nodes when adding a new left or right subtree
      * @return the number of nodes that this tree has
@@ -163,13 +176,6 @@ public class BinaryTreeComp <T extends Identifiable<T>> implements ITreeOrdered<
     }
 
 
-    // TODO: PENDING TO TEST
-    @Override
-    public String toString(){
-
-        return toStringRec();
-
-    }
 
 
 

@@ -59,7 +59,7 @@ public class Song implements Identifiable<Song>{
 
     @Override
     public String toString(){
-        return name + "(" + (LocalDate.now().getYear() - releaseDate.getDayOfYear()) + ")";
+        return name + "(" + (LocalDate.now().getYear() - releaseDate.getYear()) + ")";
     }
 
 

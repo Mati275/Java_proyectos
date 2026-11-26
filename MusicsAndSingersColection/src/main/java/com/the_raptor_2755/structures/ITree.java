@@ -21,14 +21,14 @@ public interface ITree<T> {
      * Adds an element into the tree (RECURSIVE)
      *
      * @param element the element added into the list
-     * @throws IllegalArgumentException if the element already exists
+     * @throws IllegalArgumentException if the element already exists or the element is null
      */
     void add(T element);
 
     /**
      * Delete this element from the list (RECURSIVE)
      * @param element the element deleted
-     * @throws IllegalArgumentException if the element don't exists on the list
+     * @throws IllegalArgumentException if the element don't exist on the list or the element
      */
     void delete(T element);
 

@@ -26,19 +26,19 @@ public class LinkedListNoHeader<T extends Identifiable<T>> implements IList<T>{
     private int size; // The size of the list, it must be updated
 
     // CONSTRUCTORS
+
+    /**
+     * Creates the Linked list with the element passed by param in the array
+     * @param elements an array of elements, all the positions must be filled
+     * @throws IllegalArgumentException if at least one of the elements is null or two of the elements are the same by their "equals()"
+     */
     public LinkedListNoHeader( T[] elements ){
 
         // If there is an array of elements
         if( elements != null ){
 
             for(int i = 0; i < elements.length; i++){
-
-                try{
-                    add(elements[i]);
-                } catch (IllegalArgumentException _){
-
-                }
-
+                add(elements[i]);
             }
 
         }
@@ -51,10 +51,17 @@ public class LinkedListNoHeader<T extends Identifiable<T>> implements IList<T>{
 
     }
 
+    /**
+     * Creates a list with one element
+     * @param element the element that is added into the list - CANNOT BE NULL
+     */
     public LinkedListNoHeader(T element){
         this( (T[]) new Object[]{element} );
     }
 
+    /**
+     * Creates an empty list
+     */
     public LinkedListNoHeader(){
         this((T[]) null);
     }
@@ -75,6 +82,11 @@ public class LinkedListNoHeader<T extends Identifiable<T>> implements IList<T>{
     @Override
     public void add(T element) {
 
+        // The element that is wanted to add is null
+        if(element == null){
+            throw new RuntimeException("You are trying to add a null element into the list");
+        }
+
         Node aux = firstNode;
         int cmp;
 
@@ -90,7 +102,7 @@ public class LinkedListNoHeader<T extends Identifiable<T>> implements IList<T>{
         cmp = firstNode.inf.compareTo(element);
 
         // The element passed by param is the first element
-        if(cmp == 0){
+        if( firstNode.inf.equals(element) ){
             throw new IllegalArgumentException("The element passed by param " + element.toString() + " is already on the list");
         }
 
@@ -127,6 +139,11 @@ public class LinkedListNoHeader<T extends Identifiable<T>> implements IList<T>{
     @Override
     public void delete(T element) {
 
+        // The element that is wanted to delete is null
+        if(element == null){
+            throw new RuntimeException("You are trying to delete a null element into the list");
+        }
+
         Node aux = firstNode;
 
         // The list is void
@@ -136,7 +153,7 @@ public class LinkedListNoHeader<T extends Identifiable<T>> implements IList<T>{
 
         // SPECIAL CASE FOR THE FIRST NODE
 
-        if( firstNode.inf.compareTo(element) == 0 ){
+        if( firstNode.inf.equals(element) ){
             firstNode = firstNode.next;
             size --;
             return;
@@ -145,7 +162,7 @@ public class LinkedListNoHeader<T extends Identifiable<T>> implements IList<T>{
         while( aux.next != null ){
 
             // The element is found
-            if( aux.next.inf.compareTo(element) == 0 ){
+            if( firstNode.inf.equals(element)  ){
                 aux.next = aux.next.next;
                 size --;
                 return;
@@ -238,7 +255,7 @@ public class LinkedListNoHeader<T extends Identifiable<T>> implements IList<T>{
     }
 
 
-    // TODO: PENDING TO TEST
+
     @Override
     public String toString(){
         Node aux = firstNode;
@@ -247,7 +264,7 @@ public class LinkedListNoHeader<T extends Identifiable<T>> implements IList<T>{
 
         while( aux != null ){
 
-            msg += count + aux.inf.toString() + "\n";
+            msg += count + ". " +  aux.inf.toString() + "\n";
 
             aux = aux.next;
             count++;

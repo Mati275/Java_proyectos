@@ -22,7 +22,7 @@ public interface IList<T extends Identifiable<T>> {
      *
      * Adds an element into the list (cannot be already on the list)
      * @param element the element added into the list
-     * @throws IllegalArgumentException if the element already exists
+     * @throws IllegalArgumentException if the element already exists or the element is null
      */
     void add(T element);
 
@@ -30,7 +30,7 @@ public interface IList<T extends Identifiable<T>> {
      *
      * Delete an element into the list
      * @param element the element deleted from
-     * @throws IllegalArgumentException if the element is not on the list
+     * @throws IllegalArgumentException if the element is not on the list or the element is null
      */
     void delete(T element);
 

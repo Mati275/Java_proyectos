@@ -36,7 +36,10 @@ public class Singer implements Identifiable<Singer>{
         this.description = description;
         this.birthDate = birthDate;
 
-        songs = new LinkedListNoHeader<>(song); // Always start with one song
+        if( song != null )
+            songs = new LinkedListNoHeader<>(song); // Always start with one song
+        else
+            songs = new LinkedListNoHeader<>();
 
         this.id = nextId;
         nextId++;
@@ -65,15 +68,11 @@ public class Singer implements Identifiable<Singer>{
     // SONGS METHODS
 
     public void addSong(Song song){
-
         songs.add(song);
-
     }
 
     public void deleteSong(Song song){
-
         songs.delete(song);
-
     }
 
     public Song[] songsToArray(){
@@ -88,7 +87,13 @@ public class Singer implements Identifiable<Singer>{
         return !songs.isVoid();
     }
 
-    public 
+    public String songsToString(){
+        return songs.toString();
+    }
+
+    public Song getSongByPos(int pos){
+        return songs.getByPos(pos);
+    }
 
 
 
@@ -117,7 +122,7 @@ public class Singer implements Identifiable<Singer>{
 
     @Override
     public String toString(){
-        return name + "(" + (LocalDate.now().getYear() - birthDate.getDayOfYear()) + ")" ;
+        return name + "(" + (LocalDate.now().getYear() - birthDate.getYear()) + ")" ;
     }
 
 
