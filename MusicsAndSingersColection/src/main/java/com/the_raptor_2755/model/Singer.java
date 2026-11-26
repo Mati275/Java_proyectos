@@ -50,6 +50,7 @@ public class Singer implements Identifiable<Singer>{
         return name;
     }
 
+    // The same by their id
     @Override
     public boolean equals(Object o){
         Singer singer;
@@ -57,7 +58,7 @@ public class Singer implements Identifiable<Singer>{
         if( o instanceof Singer ){
 
             singer = (Singer) o;
-            return this.compareTo(singer) == 0;
+            return this.id - singer.id == 0;
 
         }
 
@@ -66,9 +67,10 @@ public class Singer implements Identifiable<Singer>{
 
 
 
+    // Comparable by their name
     @Override
     public int compareTo(Singer o) {
-        return this.id - o.id;
+        return this.name.compareToIgnoreCase(o.name);
     }
 
     @Override

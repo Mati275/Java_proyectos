@@ -73,4 +73,11 @@ public interface IList<T extends Identifiable<T>> {
     T getByPos(int pos);
 
 
+    /**
+     *
+     *
+     * @return the root of the tree (the node that is the root of the tree, is the one of the middle of the list)
+     */
+    ITreeOrdered<T> toOrderedTree();
+
 }

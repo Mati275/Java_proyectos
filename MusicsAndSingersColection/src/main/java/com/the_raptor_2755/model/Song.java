@@ -35,9 +35,25 @@ public class Song implements Identifiable<Song>{
     // ***************
 
 
+    // Comparable by their names
     @Override
     public int compareTo(Song o) {
-        return this.id - o.id;
+        return this.name.compareToIgnoreCase(o.name);
+    }
+
+    // Equals by their id
+    @Override
+    public boolean equals( Object o ){
+        Song song;
+
+        if( o instanceof Song ){
+
+            song = (Song) o;
+            return this.id - song.id == 0;
+
+        }
+
+        return false;
     }
 
 

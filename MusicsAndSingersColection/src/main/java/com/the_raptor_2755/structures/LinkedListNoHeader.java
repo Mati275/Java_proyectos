@@ -14,7 +14,7 @@ import java.lang.reflect.Array;
  * - The list is ordered in ascending order.<p>
  * - The elements cannot be repeated <p>
  * - The list is without header.<p>
- * - All the elements in the list are identifiable --> Are ordered and identified by an id <p>
+ * - All the elements in the list are identifiable --> Are identified by an ID, but ordered as the class says <p>
  *
  * @author TheRaptor2755
  * @version 1.0
@@ -53,6 +53,13 @@ public class LinkedListNoHeader<T extends Identifiable<T>> implements IList<T>{
 
     public LinkedListNoHeader(){
         this(null);
+    }
+
+
+    // GETTERS - SETTERS
+
+    public int getSize() {
+        return size;
     }
 
 
@@ -220,6 +227,10 @@ public class LinkedListNoHeader<T extends Identifiable<T>> implements IList<T>{
 
     }
 
+    @Override
+    public ITreeOrdered<T> toOrderedTree() {
+        return null;
+    }
 
 
     private class Node{
