@@ -5,13 +5,13 @@ import com.the_raptor_2755.model.Identifiable;
 /**
  * Interface that defines a sequence of objects ordered in tree
  * <p>
- * The structure is composed by nodes, each node knows its left and right
+ * The structure is composed by nodes, each node knows its left and right, the "inf" of the nodes cannot be null
  * <p>
  * Specifications:<p>
- * - All the elements in the list are identifiable --> Are identified by an ID, but ordered as the class says <p>
+ * - All the elements in the tree are identifiable --> Are identified by an ID, but ordered as the class says <p>
  * - The tree is ordered in ascending ordered (the most left element is the lowest, the most right element is the higher).<p>
  * - The elements cannot be repeated <p>
- * - The list must have a attribute indicating it's size<p>
+ * - The tree must have an attribute indicating its size<p>
  *
  * @author TheRaptor2755
  * @version 1.0

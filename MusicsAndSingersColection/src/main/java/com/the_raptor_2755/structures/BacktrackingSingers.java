@@ -160,8 +160,8 @@ public class BacktrackingSingers {
                 // Is solution
                 if( level == 3 && singerSol[level].getName().indexOf(letter) == 0 ){
 
-                    if( // Condition to be best solution (important: add the param of the table of the best solution) ){
-                        
+                    if( true){ // Condition to be best solution (important: add the param of the table of the best solution) ){
+
 
                     }
 

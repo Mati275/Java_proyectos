@@ -2,6 +2,22 @@ package com.the_raptor_2755.structures;
 
 import com.the_raptor_2755.model.Identifiable;
 
+
+
+/**
+ * Class that defines a sequence of objects ordered in tree
+ * <p>
+ * The structure is composed by nodes, each node knows its left and right, the "inf" of the nodes cannot be null
+ * <p>
+ * Specifications:<p>
+ * - All the elements in the tree are identifiable --> Are identified by an ID, but ordered as the class says <p>
+ * - The tree is ordered in ascending ordered (the most left element is the lowest, the most right element is the higher).<p>
+ * - The elements cannot be repeated <p>
+ * - The tree must have an attribute indicating its size<p>
+ *
+ * @author TheRaptor2755
+ * @version 1.0
+ */
 public class BinaryTreeComp <T extends Identifiable<T>> implements ITreeOrdered<T>{
 
     // ATTRIBUTES
@@ -145,6 +161,16 @@ public class BinaryTreeComp <T extends Identifiable<T>> implements ITreeOrdered<
 
 
     }
+
+
+    // TODO: PENDING TO TEST
+    @Override
+    public String toString(){
+
+        return toStringRec();
+
+    }
+
 
 
     /**
@@ -353,6 +379,37 @@ public class BinaryTreeComp <T extends Identifiable<T>> implements ITreeOrdered<
 
     }
 
+    /**
+     *
+     * @param node
+     * @param count an array that always is created with only one position with a "0"
+     * @return
+     */
+    private String toStringRec(Node node, int[] count){
+        String msg = "";
+        // IN INORDERED
+
+        // We have no node
+        if(node == null){
+            return msg;
+        }
+
+        // Check left
+        if( node.left != null ){
+            msg += toStringRec(node.left, count);
+        }
+        count[0] ++;
+        // Check itself
+        msg += count[0] + ". " + node.inf.toString() + "\n";
+
+
+        // Check right
+        if( node.right != null ){
+            msg += toStringRec(node.right, count);
+        }
+
+        return msg;
+    }
 
 
 

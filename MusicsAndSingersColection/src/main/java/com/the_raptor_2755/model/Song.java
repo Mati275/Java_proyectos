@@ -7,16 +7,16 @@ public class Song implements Identifiable<Song>{
     // ATTRIBUTTES
     private String name;
     private String lyrics;
-    private LocalDate dateRelease;
+    private LocalDate releaseDate;
 
     private int id;
     private static int nextId = 0;
 
     // CONSTRUCTORS
-    public Song(String name, String lyrics, LocalDate dateRelease){
+    public Song(String name, String lyrics, LocalDate releaseDate){
         this.name = name;
         this.lyrics = lyrics;
-        this.dateRelease = dateRelease;
+        this.releaseDate = releaseDate;
 
         this.id = nextId;
         nextId ++;
@@ -46,7 +46,7 @@ public class Song implements Identifiable<Song>{
     public boolean equals( Object o ){
         Song song;
 
-        if( o instanceof Song ){
+        if( o instanceof Song){
 
             song = (Song) o;
             return this.id - song.id == 0;
@@ -54,6 +54,12 @@ public class Song implements Identifiable<Song>{
         }
 
         return false;
+    }
+
+
+    @Override
+    public String toString(){
+        return name + "(" + (LocalDate.now().getYear() - releaseDate.getDayOfYear()) + ")";
     }
 
 

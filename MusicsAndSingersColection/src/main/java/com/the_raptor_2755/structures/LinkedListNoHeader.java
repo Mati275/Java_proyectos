@@ -8,7 +8,7 @@ import java.lang.reflect.Array;
 /**
  * Class  that defines a sequence of objects
  * <p>
- * The structure is composed by nodes, without header that each node knows the next node
+ * The structure is composed by nodes, without header that each node knows the next node, the "inf" of the nodes cannot be null
  * <p>
  * Specifications:<p>
  * - The list is ordered in ascending order.<p>
@@ -51,8 +51,12 @@ public class LinkedListNoHeader<T extends Identifiable<T>> implements IList<T>{
 
     }
 
+    public LinkedListNoHeader(T element){
+        this( (T[]) new Object[]{element} );
+    }
+
     public LinkedListNoHeader(){
-        this(null);
+        this((T[]) null);
     }
 
 
@@ -227,10 +231,31 @@ public class LinkedListNoHeader<T extends Identifiable<T>> implements IList<T>{
 
     }
 
+
     @Override
     public ITreeOrdered<T> toOrderedTree() {
         return null;
     }
+
+
+    // TODO: PENDING TO TEST
+    @Override
+    public String toString(){
+        Node aux = firstNode;
+        String msg = "";
+        int count = 1;
+
+        while( aux != null ){
+
+            msg += count + aux.inf.toString() + "\n";
+
+            aux = aux.next;
+            count++;
+        }
+
+        return msg;
+    }
+
 
 
     private class Node{
@@ -239,7 +264,14 @@ public class LinkedListNoHeader<T extends Identifiable<T>> implements IList<T>{
         private Node next;
 
         public Node( T inf, Node next ){
-            this.inf = inf;
+
+            if( inf != null ){
+                this.inf = inf;
+            }
+            else{
+                throw new RuntimeException("You are adding information in a node in a LinkedList that is null");
+            }
+
             this.next = next;
         }
 
